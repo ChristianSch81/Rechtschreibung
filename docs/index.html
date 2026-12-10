@@ -12,13 +12,14 @@
       --accent: #9d1f2f;
       --accent-dark: #741622;
       --paper: #fff;
-      --line: #d8d8d8;
+      --line: #ded8da;
+      --canvas: #f7f5f4;
+      --accent-soft: #fbf0f2;
       --blue: #063970;
       --green: #277a32;
       --orange: #ef7d00;
       --teal: #008491;
-      --shadow: 0 18px 42px rgba(45, 45, 45, .14);
-      --header-depth: 220px;
+      --shadow: 0 3px 14px rgba(45, 32, 35, .06);
       --radius: 8px;
     }
 
@@ -29,135 +30,96 @@
       margin: 0;
       color: var(--ink);
       font-family: "Segoe UI", Arial, sans-serif;
-      background:
-        radial-gradient(circle at 8% 28%, rgba(255, 198, 78, .24) 0 74px, transparent 75px),
-        radial-gradient(circle at 92% 38%, rgba(121, 185, 177, .2) 0 92px, transparent 93px),
-        linear-gradient(180deg, var(--accent) 0 var(--header-depth), transparent var(--header-depth)),
-        linear-gradient(180deg, #f2f2f2, #fff 55%, #f4f4f4);
+      background: var(--canvas);
     }
 
     main {
       width: min(1060px, calc(100% - 32px));
       margin: 0 auto;
-      padding: 54px 0 64px;
+      padding: 0 0 64px;
     }
 
     header {
       position: relative;
-      max-width: none;
-      margin-bottom: 46px;
-      padding-right: 150px;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 20px 36px;
+      margin-bottom: 32px;
+      padding-block: clamp(24px, 5vw, 56px);
       color: #fff;
     }
 
-    .header-media {
+    header::before {
       position: absolute;
-      top: 0;
-      right: 0;
-      display: flex;
-      align-items: center;
-      gap: 14px;
+      z-index: -1;
+      inset: 0;
+      background: var(--accent);
+      box-shadow: 0 0 0 100vmax var(--accent);
+      clip-path: inset(0 -100vmax);
+      content: "";
     }
 
-    .header-icon {
-      width: 112px;
-      height: 112px;
-      padding: 8px;
-      border: 1px solid rgba(255, 255, 255, .7);
-      border-radius: 12px;
-      background: #fff;
-      box-shadow: 0 12px 28px rgba(40, 10, 14, .24);
-      object-fit: contain;
-    }
-
+    .header-media { grid-column: 2; grid-row: 1; }
+    .header-media a { display: block; border-radius: var(--radius); }
     .site-logo {
-      width: 112px;
-      height: 112px;
-      padding: 8px;
-      border: 1px solid rgba(255, 255, 255, .7);
-      border-radius: 12px;
-      background: #fff;
-      box-shadow: 0 12px 28px rgba(40, 10, 14, .24);
+      display: block;
+      width: clamp(60px, 10vw, 100px);
+      aspect-ratio: 1;
+      padding: 6px;
+      border-radius: var(--radius);
+      background: var(--paper);
       object-fit: contain;
     }
 
     .eyebrow {
-      margin: 0 0 8px;
-      font-size: .82rem;
+      margin: 0 0 10px;
+      font-size: .9rem;
       font-weight: 800;
       letter-spacing: .12em;
-      text-transform: uppercase;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2rem, 5vw, 3.15rem);
-      line-height: 1.05;
-    }
-
-    header p {
-      margin: 14px 0 0;
-      font-size: 1.06rem;
+      max-width: 24ch;
+      font-size: clamp(1.7rem, 4.3vw, 3.5rem);
+      line-height: 1.07;
+      letter-spacing: -.025em;
     }
 
     .podcast-feature {
       position: relative;
       display: grid;
-      grid-template-columns: 88px minmax(0, 1fr);
+      grid-template-columns: 54px minmax(0, 1fr);
       gap: 24px;
-      margin: 0 0 32px;
+      margin: 26px 0 0;
       padding: 28px;
       overflow: hidden;
-      border: 1px solid #d9bfc4;
-      border-left: 8px solid var(--accent);
-      border-radius: 12px;
-      background: linear-gradient(135deg, #fff 0%, #fff8f8 58%, #f4e5e8 100%);
-      box-shadow: 0 18px 38px rgba(78, 24, 34, .16);
-    }
-
-    .podcast-feature::after {
-      position: absolute;
-      right: -48px;
-      bottom: -70px;
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      background: rgba(157, 31, 47, .07);
-      content: "";
-      pointer-events: none;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: var(--shadow);
     }
 
     .podcast-icon {
-      position: relative;
-      z-index: 1;
       display: grid;
-      width: 76px;
-      height: 76px;
+      width: 52px;
+      height: 52px;
       place-items: center;
-      border: 2px solid #e3c3c9;
-      border-radius: 50%;
-      background: var(--paper);
-      box-shadow: 0 9px 22px rgba(116, 22, 34, .17);
-      font-size: 2.25rem;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      font-size: 1.55rem;
     }
 
-    .podcast-content {
-      position: relative;
-      z-index: 1;
-      min-width: 0;
-    }
+    .podcast-content { min-width: 0; }
 
     .podcast-kicker {
-      width: fit-content;
-      margin: 0 0 7px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      font-size: .77rem;
-      font-weight: 800;
-      letter-spacing: .06em;
-      text-transform: uppercase;
+      margin: 0 0 5px;
+      color: var(--accent-dark);
+      font-size: .88rem;
+      font-weight: 750;
     }
 
     .podcast-feature h2 {
@@ -239,11 +201,12 @@
     }
 
     .card {
+      --card-preview-width: clamp(108px, 12vw, 156px);
       position: relative;
       display: flex;
-      min-height: 320px;
+      min-height: 252px;
       flex-direction: column;
-      padding: 30px 260px 30px 30px;
+      padding: 24px calc(var(--card-preview-width) + 48px) 24px 24px;
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: 10px;
@@ -251,54 +214,56 @@
       box-shadow: var(--shadow);
       text-decoration: none;
       color: inherit;
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      transition: border-color .18s ease, box-shadow .18s ease;
     }
 
     .card-preview {
       position: absolute;
-      top: 28px;
-      right: 28px;
-      width: 200px;
-      height: calc(100% - 56px);
+      top: 50%;
+      right: 24px;
+      translate: 0 -50%;
+      width: var(--card-preview-width);
+      height: auto;
+      aspect-ratio: 1;
       padding: 5px;
-      border: 1px solid #d9e1ec;
+      border: 1px solid var(--line);
       border-radius: 8px;
-      background: #f8fafc;
-      box-shadow: 0 7px 18px rgba(24, 47, 82, .12);
+      background: var(--canvas);
       object-fit: contain;
     }
 
     .card::before {
       position: absolute;
       inset: 0 0 auto;
-      height: 7px;
+      height: 3px;
       content: "";
       background: var(--accent);
     }
 
     .card:hover,
     .card:focus-visible {
-      transform: translateY(-5px);
       border-color: rgba(157, 31, 47, .5);
-      box-shadow: 0 24px 52px rgba(45, 45, 45, .19);
-      outline: none;
+      box-shadow: 0 6px 20px rgba(45, 32, 35, .10);
     }
+
+    .card:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
     .number {
       display: grid;
-      width: 54px;
-      height: 54px;
+      width: 36px;
+      height: 36px;
       place-items: center;
-      border-radius: 50%;
-      background: #fff1f2;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
       color: var(--accent);
       font-size: 1.35rem;
       font-weight: 850;
     }
 
     h2 {
-      margin: 22px 0 8px;
-      font-size: 1.75rem;
+      margin: 14px 0 8px;
+      font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+      line-height: 1.15;
     }
 
     .card p {
@@ -320,11 +285,9 @@
     .open::after {
       content: "→";
       font-size: 1.35rem;
-      transition: transform .2s ease;
     }
 
-    .card:hover .open::after,
-    .card:focus-visible .open::after { transform: translateX(5px); }
+    .card:hover .open, .card:focus-visible .open { text-decoration: underline; }
 
     /* ---------- Organigramm ---------- */
     .overview-graphic {
@@ -366,7 +329,7 @@
       font-weight: 800;
       font-size: 1.05rem;
       text-align: center;
-      box-shadow: 0 8px 18px rgba(116, 22, 34, .28);
+      box-shadow: none;
     }
 
     .org-stem {
@@ -470,7 +433,7 @@
       margin: 18px 0 6px;
       padding: 16px 18px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #f3f8ff, #eefaf0);
+      background: var(--canvas);
       border: 1px solid rgba(39, 122, 50, .2);
     }
     .overall-progress-head {
@@ -482,7 +445,7 @@
       color: #1f2933;
       font-size: .98rem;
     }
-    .overall-progress-head strong { color: #277a32; font-size: 1.02rem; }
+    .overall-progress-head strong { color: var(--accent-dark); font-size: 1.02rem; }
     .overall-bar {
       margin-top: 10px;
       height: 12px;
@@ -495,7 +458,7 @@
       height: 100%;
       width: 0;
       border-radius: 999px;
-      background: linear-gradient(90deg, #277a32, #0ea5e9);
+      background: var(--accent);
       transition: width .3s ease;
     }
 
@@ -512,7 +475,6 @@
       font-size: .78rem;
       font-weight: 850;
       letter-spacing: .1em;
-      text-transform: uppercase;
     }
 
     .dashboard-head h2 {
@@ -671,7 +633,6 @@
       color: var(--muted);
       font-size: .77rem;
       font-weight: 750;
-      text-transform: uppercase;
     }
 
     .score-legend {
@@ -781,7 +742,7 @@
       border-left: 6px solid var(--accent);
       border-radius: var(--radius);
       background: #fbf5f6;
-      box-shadow: 0 10px 24px rgba(45, 45, 45, .07);
+      box-shadow: var(--shadow);
     }
 
     .transfer-help h2 {
@@ -837,35 +798,34 @@
     footer span { display: block; }
     footer span + span { margin-top: 5px; }
 
+    :is(a, button, audio):focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    header a:focus-visible { outline-color: #fff; }
+
+    @media (min-width: 681px) and (max-width: 870px) {
+      .card { padding: 20px; }
+      .card-preview {
+        position: static;
+        width: 108px;
+        margin: 10px 0;
+        translate: none;
+        order: 2;
+      }
+      .card h2 { order: 1; }
+      .card p { order: 3; }
+      .card .open { order: 4; }
+    }
+
     @media (max-width: 900px) {
       .org-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); background: none; padding-top: 0; }
       .org-col { background: none; padding-top: 0; }
     }
 
     @media (max-width: 680px) {
-      :root { --header-depth: 305px; }
-      main { padding-top: 38px; }
-      header {
-        margin-bottom: 30px;
-        padding-right: 0;
-      }
-      header h1 { margin-top: 52px; }
-      .site-logo {
-        width: 68px;
-        height: 68px;
-        padding: 5px;
-        border-radius: 9px;
-      }
-      .podcast-feature {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        padding: 22px;
-      }
-      .podcast-icon {
-        width: 62px;
-        height: 62px;
-        font-size: 1.8rem;
-      }
+      header { gap: 12px; margin-bottom: 20px; }
+      .podcast-feature { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
       .podcast-benefits {
         display: grid;
         gap: 7px;
@@ -874,17 +834,13 @@
         align-items: flex-start;
         flex-direction: column;
       }
-      .card { min-height: 270px; padding: 26px; }
-      .card-preview {
-        position: static;
-        width: 100%;
-        height: 300px;
-        margin: 20px 0 0;
-        order: 2;
-      }
-      .card h2 { order: 1; }
-      .card p { order: 3; }
-      .card .open { order: 4; }
+      .cards { grid-template-columns: minmax(0, 1fr); }
+      .cards { gap: 14px; }
+      .card { --card-preview-width: 72px; min-height: 0; padding: 18px; }
+      .card h2 { margin-right: 76px; }
+      .card-preview { top: 14px; right: 14px; translate: none; }
+      .card .open { padding-top: 16px; }
+      .overall-progress-head { flex-wrap: wrap; }
       .org-branches { grid-template-columns: 1fr; }
       .dashboard-head { flex-direction: column; }
       .progress-actions { justify-content: flex-start; }
@@ -898,7 +854,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .card, .open::after, .ring-value { transition: none; }
+      .card, .ring-value, .overall-bar span { transition: none; }
     }
   </style>
 </head>
@@ -906,14 +862,52 @@
   <main>
     <header>
       <div class="header-media">
-        <img class="header-icon" src="rechtschreibung-html/assets/rechtschreibung-icon.png" alt="Icon Rechtschreibung und Zeichensetzung">
         <a href="https://asw-wutoeschingen.de" target="_blank" rel="noopener noreferrer" aria-label="Website der Alemannenschule Wutöschingen öffnen">
           <img class="site-logo" src="rechtschreibung-html/assets/asw-logo.png" alt="Logo der Alemannenschule Wutöschingen">
         </a>
       </div>
-      <p class="eyebrow">Rechtschreibung &amp; Zeichensetzung</p>
-      <h1>Deutsch Rechtschreibung und Zeichensetzung · Phase 8 - 10</h1>
+      <div>
+        <p class="eyebrow">Deutsch · Phase 8–10</p>
+        <h1>Rechtschreibung und Zeichensetzung</h1>
+      </div>
     </header>
+
+    <section class="cards" aria-label="Themenauswahl">
+      <a class="card" href="rechtschreibung-html/index.html">
+        <span class="number" aria-hidden="true">✓</span>
+        <img class="card-preview" src="rechtschreibung-html/assets/diler-icon-deutsch-rechtschreibung.png" alt="Icon Rechtschreibung">
+        <h2>Rechtschreibung</h2>
+        <p>Rechtschreibstrategien, kurze und lange Vokale, s-Laute, das/dass, Groß- und Kleinschreibung sowie Getrennt- und Zusammenschreibung.</p>
+        <span class="open">Lernpaket öffnen</span>
+      </a>
+
+      <a class="card" href="zeichensetzung-html/index.html">
+        <span class="number" aria-hidden="true">„“</span>
+        <svg class="card-preview" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+          <g fill="var(--accent)">
+            <circle cx="50" cy="50" r="46" />
+            <circle cx="150" cy="50" r="46" />
+          </g>
+          <g fill="#727272">
+            <circle cx="50" cy="150" r="46" />
+            <circle cx="150" cy="150" r="46" />
+          </g>
+          <g fill="var(--paper)">
+            <path d="M39 43a11 11 0 0 1 22 0c0 12-6 22-16 28l-5-6c6-4 9-9 10-12a11 11 0 0 1-11-10Z" />
+            <path d="M123 55a6 6 0 0 1 12 0c0 7-3 12-9 16l-3-4c3-2 5-5 5-6a6 6 0 0 1-5-6Z" />
+            <path d="M123 55a6 6 0 0 1 12 0c0 7-3 12-9 16l-3-4c3-2 5-5 5-6a6 6 0 0 1-5-6Z" transform="translate(14)" />
+            <path d="M123 55a6 6 0 0 1 12 0c0 7-3 12-9 16l-3-4c3-2 5-5 5-6a6 6 0 0 1-5-6Z" transform="rotate(180 150 50)" />
+            <path d="M123 55a6 6 0 0 1 12 0c0 7-3 12-9 16l-3-4c3-2 5-5 5-6a6 6 0 0 1-5-6Z" transform="translate(-14) rotate(180 150 50)" />
+            <circle cx="50" cy="136" r="8" />
+            <circle cx="50" cy="164" r="8" />
+          </g>
+          <path d="M143 127q-19 23 0 46m14-46q19 23 0 46" fill="none" stroke="var(--paper)" stroke-width="6" stroke-linecap="round" />
+        </svg>
+        <h2>Zeichensetzung</h2>
+        <p>Direkte und indirekte Zitation mit Beleg sowie die sieben Kommaregeln – von der Aufzählung bis zur Infinitivgruppe.</p>
+        <span class="open">Lernpaket öffnen</span>
+      </a>
+    </section>
 
     <section class="podcast-feature" aria-labelledby="podcastTitle" aria-describedby="podcastDescription">
       <div class="podcast-icon" aria-hidden="true">🎧</div>
@@ -934,24 +928,6 @@
           <a class="podcast-script-link" href="podcast/podcastskript-rechtschreibung-und-zeichensetzung.md">Podcastskript öffnen</a>
         </div>
       </div>
-    </section>
-
-    <section class="cards" aria-label="Themenauswahl">
-      <a class="card" href="rechtschreibung-html/index.html">
-        <span class="number" aria-hidden="true">✓</span>
-        <img class="card-preview" src="rechtschreibung-html/assets/diler-icon-deutsch-rechtschreibung.png" alt="Icon Rechtschreibung">
-        <h2>Rechtschreibung</h2>
-        <p>Rechtschreibstrategien, kurze und lange Vokale, s-Laute, das/dass, Groß- und Kleinschreibung sowie Getrennt- und Zusammenschreibung.</p>
-        <span class="open">Lernpaket öffnen</span>
-      </a>
-
-      <a class="card" href="zeichensetzung-html/index.html">
-        <span class="number" aria-hidden="true">„“</span>
-        <img class="card-preview" src="zeichensetzung-html/assets/uebersicht-zeichensetzung.webp" alt="Übersicht zur Zeichensetzung">
-        <h2>Zeichensetzung</h2>
-        <p>Direkte und indirekte Zitation mit Beleg sowie die sieben Kommaregeln – von der Aufzählung bis zur Infinitivgruppe.</p>
-        <span class="open">Lernpaket öffnen</span>
-      </a>
     </section>
 
     <section class="overview-graphic" aria-labelledby="overviewGraphicTitle">
