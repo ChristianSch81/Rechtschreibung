@@ -194,6 +194,18 @@
       color: var(--blue);
     }
 
+    .podcast-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+    }
+
+    .podcast-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 42px;
+    }
+
     .cards {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -912,20 +924,23 @@
     <section class="podcast-feature" aria-labelledby="podcastTitle" aria-describedby="podcastDescription">
       <div class="podcast-icon" aria-hidden="true">🎧</div>
       <div class="podcast-content">
-        <p class="podcast-kicker">Lernpodcast · 12:39 Min.</p>
-        <h2 id="podcastTitle">Sicher schreiben – die wichtigsten Regeln im Ohr</h2>
-        <p class="podcast-description" id="podcastDescription">Hören lohnt sich: In knapp 13 Minuten wiederholst du die zentralen Regeln mit verständlichen Beispielen und einem Schnellcheck – ideal vor den Übungen, dem Abschlusstest oder dem Gelingensnachweis.</p>
+        <p class="podcast-kicker">Lernpodcast · <time datetime="PT11M28S">11:28 Min.</time></p>
+        <h2 id="podcastTitle">Sicher schreiben! Die wichtigsten Regeln im Ohr</h2>
+        <p class="podcast-description" id="podcastDescription">Wiederhole die wichtigsten Regeln der Rechtschreibung und Zeichensetzung an Beispielen. Im Schnellcheck kannst du ausprobieren, was du schon sicher weißt.</p>
         <ul class="podcast-benefits" aria-label="Vorteile des Podcasts">
           <li>Rechtschreibung und Zeichensetzung kompakt</li>
           <li>Schnellcheck zum Mitdenken</li>
         </ul>
-        <audio class="podcast-player" controls preload="metadata" aria-label="Lernpodcast Sicher schreiben abspielen">
-          <source src="podcast/sicher-schreiben-rechtschreibung-und-zeichensetzung.mp3" type="audio/mpeg">
-          Dein Browser unterstützt die Audiowiedergabe nicht. <a href="podcast/sicher-schreiben-rechtschreibung-und-zeichensetzung.mp3">Podcast als MP3 öffnen</a>.
+        <audio class="podcast-player" controls preload="metadata" aria-label="Lernpodcast „Sicher schreiben!“" aria-describedby="podcastDescription">
+          <source src="podcast/sicher-schreiben-rechtschreibung-und-zeichensetzung-a2.mp3" type="audio/mpeg">
+          Dein Browser unterstützt die Audiowiedergabe auf dieser Seite nicht. Nutze den MP3-Link oder lies das Podcastskript.
         </audio>
         <div class="podcast-meta">
           <span>Deutsch · Phase 8–10 · 3 Kapitel</span>
-          <a class="podcast-script-link" href="podcast/podcastskript-rechtschreibung-und-zeichensetzung.md">Podcastskript öffnen</a>
+          <div class="podcast-links">
+            <a class="podcast-script-link" href="podcast/sicher-schreiben-rechtschreibung-und-zeichensetzung-a2.mp3">Podcast als MP3 öffnen</a>
+            <a class="podcast-script-link" href="podcast/podcastskript-rechtschreibung-und-zeichensetzung.md">Podcastskript lesen</a>
+          </div>
         </div>
       </div>
     </section>

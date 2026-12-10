@@ -4,9 +4,9 @@
 
 **Zielgruppe:** Phase 8–10
 
-**Format:** deutschsprachiger Lernpodcast mit jugendlicher Sprecherstimme
+**Format:** deutschsprachiger Lernpodcast
 
-**Stimme:** de-DE-AmalaNeural, leicht angehobene Tonlage und lebendiges Sprechtempo
+**Stimme:** A2 – ruhig und warm (mit Qwen3-TTS erzeugt)
 
 **Kapitel:** Rechtschreibung · Zeichensetzung · Schnellcheck
 
